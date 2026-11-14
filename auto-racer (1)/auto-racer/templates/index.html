@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AUTO RACER</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v }}">
+<script type="importmap">
+{ "imports": { "three": "{{ url_for('static', filename='vendor/three.module.js') }}",
+               "three/addons/": "{{ url_for('static', filename='vendor/addons/') }}" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="halftone"></div>
+
+<!-- ============ LOADING ============ -->
+<section id="loading" class="screen active">
+  <div class="logo big"><span>AUTO</span><span class="b">RACER</span></div>
+  <div class="loadbar"><i id="loadfill"></i></div>
+  <div id="loadtext" class="small">Loading…</div>
+</section>
+
+<!-- ============ TITLE ============ -->
+<section id="title" class="screen">
+  <div class="logo big"><span>AUTO</span><span class="b">RACER</span></div>
+  <div class="sub">CEL-SHADED STREET RACING</div>
+  <button id="btn-start" class="btn xl blink">PRESS START</button>
+  <div class="small foot">Enter / Click</div>
+</section>
+
+<!-- ============ MAIN MENU ============ -->
+<section id="menu" class="screen">
+  <div class="logo"><span>AUTO</span><span class="b">RACER</span></div>
+  <nav class="mainnav">
+    <button class="btn" data-go="setup">RACE <em>مسابقه</em></button>
+    <button class="btn" data-go="mp">MULTIPLAYER <em>چندنفره</em></button>
+    <button class="btn" data-go="garage">GARAGE <em>گاراژ</em></button>
+    <button class="btn" data-go="records">RECORDS <em>رکوردها</em></button>
+    <button class="btn" data-go="settings">SETTINGS <em>تنظیمات</em></button>
+  </nav>
+  <div class="driver"><span class="small">DRIVER</span><b id="m-name">DRIVER</b><span id="m-car" class="small"></span></div>
+</section>
+
+<!-- ============ GARAGE ============ -->
+<section id="garage" class="screen">
+  <header class="top"><button class="btn sm back" data-go="menu">◀ BACK</button><h2>GARAGE</h2></header>
+  <div class="garage-left panel">
+    <div class="car-tag" id="g-tag">TAG</div>
+    <h3 id="g-name">Car</h3>
+    <p id="g-desc" dir="rtl"></p>
+    <div class="stats" id="g-stats"></div>
+    <div class="sec">PAINT <em>رنگ</em></div>
+    <div id="g-palette" class="palette"></div>
+    <div class="sec">STRIPES <em>خط‌های بدنه</em></div>
+    <div id="g-stripes" class="palette"></div>
+    <div class="sec">TUNING <em>تنظیم فنی</em></div>
+    <label class="slider"><span>Grip ◀▶ Drift</span><input id="t-grip" type="range" min="-100" max="100" value="0"></label>
+    <label class="slider"><span>Accel ◀▶ Top Speed</span><input id="t-power" type="range" min="-100" max="100" value="0"></label>
+  </div>
+  <div class="garage-pick">
+    <button class="btn arrow" id="g-prev">◀</button>
+    <div id="g-dots" class="dots"></div>
+    <button class="btn arrow" id="g-next">▶</button>
+  </div>
+  <div class="garage-right">
+    <button class="btn" id="g-select">SELECT <em>انتخاب</em></button>
+    <div class="small hint">Drag to rotate · ← → switch car</div>
+  </div>
+</section>
+
+<!-- ============ RACE SETUP ============ -->
+<section id="setup" class="screen">
+  <header class="top"><button class="btn sm back" data-go="menu">◀ BACK</button><h2>RACE SETUP</h2></header>
+  <div class="setup-grid">
+    <div class="panel">
+      <div class="sec">TRACK <em>پیست</em></div>
+      <div id="s-tracks" class="cards"></div>
+      <div class="sec">MODE <em>حالت</em></div>
+      <div id="s-modes" class="cards"></div>
+    </div>
+    <div class="panel">
+      <div class="sec">TIME OF DAY <em>زمان روز</em></div>
+      <div id="s-tod" class="chips"></div>
+      <div class="sec">YOUR CAR <em>ماشین</em></div>
+      <div id="s-car" class="carline"></div>
+      <button class="btn sm" data-go="garage">CHANGE IN GARAGE</button>
+      <div class="sec">RIVALS <em>رقیب‌ها</em></div>
+      <div class="stepper"><button class="btn sm" id="s-rm">−</button><b id="s-rivals">4</b><button class="btn sm" id="s-rp">+</button></div>
+      <label class="check"><input type="checkbox" id="s-rev"> REVERSE DIRECTION <em>مسیر برعکس</em></label>
+      <button class="btn xl go" id="s-go">GO! <em>شروع</em></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECORDS ============ -->
+<section id="records" class="screen">
+  <header class="top"><button class="btn sm back" data-go="menu">◀ BACK</button><h2>RECORDS</h2></header>
+  <div class="panel wide">
+    <div class="tabs" id="r-tabs"></div>
+    <table id="r-table"><thead><tr><th>#</th><th>DRIVER</th><th>CAR</th><th>TIME</th><th>TOP</th></tr></thead><tbody></tbody></table>
+    <div id="r-empty" class="small" dir="rtl">هنوز رکوردی ثبت نشده. یه مسابقه یا تایم‌اتک برو!</div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="settings" class="screen">
+  <header class="top"><button class="btn sm back" data-go="menu">◀ BACK</button><h2>SETTINGS</h2></header>
+  <div class="panel wide">
+    <label class="row"><span>DRIVER NAME</span><input id="o-name" maxlength="14" type="text"></label>
+    <label class="row"><span>VOLUME</span><input id="o-vol" type="range" min="0" max="100"></label>
+    <label class="row"><span>MUSIC</span><input id="o-music" type="checkbox"></label>
+    <label class="row"><span>VISUAL STYLE</span>
+      <select id="o-style"><option value="ps2">PS2 Retro (pixel)</option><option value="hd">HD Clean</option></select></label>
+    <label class="row"><span>GRAPHICS</span>
+      <select id="o-quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label class="row"><span>SPEED UNIT</span>
+      <select id="o-units"><option value="kmh">km/h</option><option value="mph">mph</option></select></label>
+    <label class="row"><span>TILT STEERING <em>فرمان با شیب گوشی</em></span><input id="o-tilt" type="checkbox"></label>
+    <label class="row" id="row-tilt2"><span>TILT: INVERT / SENSITIVITY</span><span><input id="o-tiltinv" type="checkbox"> <input id="o-tiltsens" type="range" min="40" max="250" value="100" style="width:140px"></span></label>
+    <label class="row"><span>FULLSCREEN</span><button class="btn sm" id="o-fs">TOGGLE</button></label>
+    <div class="sec">CONTROLS <em>کنترل</em></div>
+    <div class="keys small">
+      <b>W / ↑</b> gas · <b>S / ↓</b> brake / reverse · <b>A D / ← →</b> steer · <b>SPACE</b> handbrake (drift)<br>
+      <b>C</b> camera · <b>R</b> reset to road · <b>Esc / P</b> pause · Gamepad supported
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTIPLAYER ============ -->
+<section id="mp" class="screen">
+  <header class="top"><button class="btn sm back" id="mp-back">◀ BACK</button><h2>MULTIPLAYER</h2></header>
+  <div class="panel wide" id="mp-connect">
+    <div class="sec">HOW TO PLAY <em>روش بازی</em></div>
+    <div class="small" dir="rtl" style="line-height:2;opacity:.9">۱) یک نفر هات‌اسپات گوشی‌اش را روشن می‌کند و «HOST» را می‌زند.<br>۲) بقیه به همان هات‌اسپات وصل می‌شوند، آی‌پی میزبان را می‌زنند و «JOIN» می‌کنند.<br>۳) میزبان پیست و زمان روز را انتخاب می‌کند و START می‌زند.</div>
+    <div class="sec">HOST ADDRESS <em>آدرس میزبان</em></div>
+    <div class="chips" id="mp-kind"><div class="chip" data-k="phone">PHONE HOST :8765</div><div class="chip" data-k="pc">PC SERVER :5000</div></div>
+    <label class="row"><span>IP</span><input id="mp-ip" type="text" inputmode="decimal" placeholder="192.168.43.1" maxlength="60"></label>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <button class="btn" id="mp-host">HOST <em>میزبان</em></button>
+      <button class="btn" id="mp-join">JOIN <em>پیوستن</em></button>
+    </div>
+    <div id="mp-msg" class="small" style="margin-top:10px"></div>
+  </div>
+  <div class="panel wide hidden" id="mp-lobby">
+    <div class="sec">LOBBY <em>لابی</em> <span id="mp-addr" class="small"></span></div>
+    <table id="mp-players"><tbody></tbody></table>
+    <div id="mp-hostopts" class="hidden">
+      <div class="sec">TIME OF DAY</div><div class="chips" id="mp-tod"></div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn go" id="mp-start">START <em>شروع</em></button>
+      <button class="btn" id="mp-change">GARAGE</button>
+      <button class="btn" id="mp-leave">LEAVE</button>
+    </div>
+    <div id="mp-lmsg" class="small" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ============ HUD (Auto Modellista style) ============ -->
+<div id="hud" class="hidden">
+  <div class="hud-tl">
+    <div id="hud-pos" class="pos"><b id="h-pos">1</b><sup id="h-ord">st</sup><span id="h-posmax">/ 5</span></div>
+    <div id="hud-pills">
+      <div class="pill"><i>total time</i><b id="h-time">00'00"000</b></div>
+      <div class="pill"><i>best</i><b id="h-best">--'--"---</b></div>
+      <div class="pill"><i>split</i><b id="h-split">00'00"000</b></div>
+    </div>
+  </div>
+  <div class="hud-tr"><div id="h-lap">stage <b id="h-lapn">0%</b></div><canvas id="minimap" width="200" height="200"></canvas></div>
+  <canvas id="gauge" width="420" height="360"></canvas>
+  <div id="h-big"></div>
+  <div id="h-wrong" class="hidden">WRONG WAY</div>
+  <div id="h-toast"></div>
+  <div class="hud-bl small">C camera · R reset · SPACE handbrake · P pause</div>
+  <div id="touch" class="hidden">
+    <div class="tctop"><button id="tc-pause">❚❚</button><button id="tc-cam">CAM</button><button id="tc-reset">↺</button></div>
+    <div class="tcl"><button id="tc-left">◀</button><button id="tc-right">▶</button></div>
+    <div class="tcr"><button id="tc-hb">DRIFT</button><button id="tc-brake">BRAKE</button><button id="tc-gas">GAS</button></div>
+  </div>
+</div>
+
+<section id="pause" class="screen">
+  <h2>PAUSED</h2>
+  <nav class="mainnav">
+    <button class="btn" id="p-resume">RESUME</button>
+    <button class="btn" id="p-restart">RESTART</button>
+    <button class="btn" id="p-quit">QUIT TO MENU</button>
+  </nav>
+</section>
+
+<section id="results" class="screen">
+  <h2 id="res-title">FINISH!</h2>
+  <div class="panel wide">
+    <div id="res-time" class="bigtime">0:00.00</div>
+    <div id="res-rank" class="small"></div>
+    <table id="res-table"><tbody></tbody></table>
+  </div>
+  <nav class="mainnav row-nav">
+    <button class="btn" id="r-again">AGAIN</button>
+    <button class="btn" id="r-menu">MENU</button>
+  </nav>
+</section>
+
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}?v={{ v }}"></script>
+</body>
+</html>

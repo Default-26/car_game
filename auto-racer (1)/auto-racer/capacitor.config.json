@@ -1,0 +1,13 @@
+{
+  "appId": "com.autoracer.game",
+  "appName": "Auto Racer",
+  "webDir": "www",
+  "backgroundColor": "#0b0b12",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
