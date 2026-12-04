@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Auto Racer</title>
+  <desc id="desc">A colorful vector illustration of a red racing car speeding along a road.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b3c"/>
+      <stop offset="1" stop-color="#274f78"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#323b50"/>
+      <stop offset="1" stop-color="#171d2d"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff646b"/>
+      <stop offset="1" stop-color="#d92548"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#sky)"/>
+  <circle cx="1010" cy="78" r="37" fill="#ffd166" opacity=".95"/>
+  <path d="M0 245 165 150l118 80 165-126 145 121 150-87 154 94 128-89 175 93v184H0Z" fill="#1d3558" opacity=".8"/>
+  <path d="M0 285 185 210l150 72 170-108 170 120 175-92 150 89 200-82v211H0Z" fill="#172744"/>
+  <path d="M0 326h1200v94H0Z" fill="#152035"/>
+  <path d="M0 358h1200v62H0Z" fill="url(#road)"/>
+  <path d="M60 390h128m88 0h128m88 0h128m88 0h128m88 0h128m88 0h128" stroke="#f7cb68" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <path d="M95 278h150M163 300h115M1040 270h105M1000 294h128" stroke="#8ed8ed" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <g transform="translate(390 206)">
+    <ellipse cx="230" cy="144" rx="226" ry="25" fill="#090f1c" opacity=".48"/>
+    <path d="M75 110 107 65q15-24 47-31l102-17q30-5 53 15l67 59 51 18q20 7 24 29l3 22q1 14-14 16H34q-16-2-14-19l4-21q4-18 25-23Z" fill="url(#car)" stroke="#ff9a91" stroke-width="5"/>
+    <path d="m155 48 98-16q21-3 36 10l42 42H119Z" fill="#a9e3ed" stroke="#e9fbff" stroke-width="5"/>
+    <path d="m250 36 3 48" stroke="#f8fbff" stroke-width="5" opacity=".8"/>
+    <path d="M28 119h53m274 0h84" stroke="#ffcf70" stroke-width="11" stroke-linecap="round"/>
+    <path d="M69 131h77m200 0h70" stroke="#a51d3a" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <circle cx="105" cy="158" r="35" fill="#121a2b" stroke="#d8e0ee" stroke-width="7"/>
+    <circle cx="105" cy="158" r="13" fill="#7b8ba8"/>
+    <circle cx="366" cy="158" r="35" fill="#121a2b" stroke="#d8e0ee" stroke-width="7"/>
+    <circle cx="366" cy="158" r="13" fill="#7b8ba8"/>
+    <path d="M195 111h60" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <text x="64" y="91" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" letter-spacing="3">AUTO RACER</text>
+  <text x="67" y="124" fill="#b9c9e8" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="4">HIT THE ROAD</text>
+  <path d="M68 145h190" stroke="#ff646b" stroke-width="5" stroke-linecap="round"/>
+</svg>

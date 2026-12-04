@@ -4,6 +4,8 @@
 
 **A car game project — ready to race.**
 
+![Auto Racer — illustrated banner](docs/images/auto-racer-banner.svg)
+
 [![GitHub repo](https://img.shields.io/badge/GitHub-car__game-181717?logo=github)](https://github.com/Default-26/car_game)
 [![Latest release](https://img.shields.io/github/v/release/Default-26/car_game?display_name=tag&label=APK)](https://github.com/Default-26/car_game/releases)
 [![License](https://img.shields.io/badge/license-not--specified-lightgrey.svg)](https://github.com/Default-26/car_game)
@@ -21,13 +23,9 @@
 - [Download the project archive](https://github.com/Default-26/car_game/raw/readme/auto-racer.zip)
 - **Android APK:** Check the [Releases page](https://github.com/Default-26/car_game/releases). An APK will be available there once it has been uploaded and published.
 
-## 🖼️ Screenshots
+## 🖼️ Artwork
 
-No game screenshots are available in the repository yet. Add a real gameplay screenshot or GIF here to give players a preview:
-
-```md
-![Gameplay screenshot](docs/images/gameplay.png)
-```
+The banner above is an original vector illustration made for this repository; it is not a screenshot of the game. Add real gameplay screenshots here when available.
 
 ## 🚀 Getting started
 
