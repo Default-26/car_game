@@ -6,13 +6,21 @@
 
 ![Auto Racer — illustrated banner](docs/images/auto-racer-banner.svg)
 
+[![Play in browser](https://img.shields.io/badge/Play-in%20your%20browser-35b779?logo=googlechrome&logoColor=white)](https://default-26.github.io/car_game/)
 [![Download Android APK](https://img.shields.io/badge/Download-Android%20APK-39a852?logo=android&logoColor=white)](https://github.com/Default-26/car_game/releases/latest/download/Auto-Racer.apk)
 [![Latest release](https://img.shields.io/github/v/release/Default-26/car_game?display_name=tag&label=latest%20release)](https://github.com/Default-26/car_game/releases/latest)
+[![GitHub stars](https://img.shields.io/github/stars/Default-26/car_game?style=social)](https://github.com/Default-26/car_game/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Default-26/car_game?style=social)](https://github.com/Default-26/car_game/network/members)
+[![Live demo deployment](https://github.com/Default-26/car_game/actions/workflows/pages.yml/badge.svg)](https://github.com/Default-26/car_game/actions/workflows/pages.yml)
 [![Android build](https://github.com/Default-26/car_game/actions/workflows/release-android.yml/badge.svg)](https://github.com/Default-26/car_game/actions/workflows/release-android.yml)
 
 </div>
 
 ---
+
+## Play now
+
+**[▶ Play Auto Racer in your browser](https://default-26.github.io/car_game/)** — no install needed. For the Android version, [download the latest APK](https://github.com/Default-26/car_game/releases/latest/download/Auto-Racer.apk).
 
 ## About
 
@@ -62,11 +70,11 @@ Create and push a version tag (for example `v1.0.0`) to build and publish a GitH
 
 ## Feedback and contributions
 
-Found a bug or have an idea? [Open an issue](https://github.com/Default-26/car_game/issues). If you enjoy the game, a star, a bug report, or sharing the project helps other players find it.
+Found a bug or have an idea? [Open an issue](https://github.com/Default-26/car_game/issues). Tried the game? [Tell us what you think](https://github.com/Default-26/car_game/issues/new/choose). If you'd like to support the project, [star the repository](https://github.com/Default-26/car_game/stargazers) or share the browser demo with another player.
 
 ## Artwork
 
-The banner is an original vector illustration, not a gameplay screenshot. Add real screenshots or a short gameplay clip here to help players preview the game.
+The banner is an original vector illustration, not a gameplay screenshot. The [browser demo](https://default-26.github.io/car_game/) lets you see and play the real game before downloading.
 
 ---
 
