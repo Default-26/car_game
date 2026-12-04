@@ -22,6 +22,21 @@
 
 **[▶ Play Auto Racer in your browser](https://default-26.github.io/car_game/)** — no install needed. For the Android version, [download the latest APK](https://github.com/Default-26/car_game/releases/latest/download/Auto-Racer.apk).
 
+## Screenshots and video
+
+These are real captures from the browser game. I tested a race with acceleration, steering, and handbrake controls; the short video shows the car rotating in the live garage.
+
+[![Watch the 10-second garage video](docs/images/garage-showcase.gif)](docs/images/garage-showcase.webm)
+
+<p align="center">
+  <img src="docs/images/game-title.png" alt="Auto Racer title screen" width="49%">
+  <img src="docs/images/game-menu.png" alt="Main menu and featured car" width="49%">
+</p>
+<p align="center">
+  <img src="docs/images/game-garage.png" alt="Car selection, tuning, and paint options" width="49%">
+  <img src="docs/images/gameplay-race.png" alt="Pixel Sport racing through downtown Chicago" width="49%">
+</p>
+
 ## About
 
 Auto Racer is a low-poly, PS2-era-inspired 3D arcade racing game built with Three.js. Tune your car, drift through Chicago, race AI rivals, or explore at your own pace. The mobile build includes touch controls and supports offline play.
@@ -74,7 +89,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/Default-26/car_g
 
 ## Artwork
 
-The banner is an original vector illustration, not a gameplay screenshot. The [browser demo](https://default-26.github.io/car_game/) lets you see and play the real game before downloading.
+The banner is an original vector illustration. The screenshots and video above show the actual game.
 
 ---
 
