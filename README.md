@@ -11,6 +11,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Default-26/car_game?display_name=tag&label=latest%20release)](https://github.com/Default-26/car_game/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/Default-26/car_game?style=social)](https://github.com/Default-26/car_game/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/Default-26/car_game?style=social)](https://github.com/Default-26/car_game/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Live demo deployment](https://github.com/Default-26/car_game/actions/workflows/pages.yml/badge.svg)](https://github.com/Default-26/car_game/actions/workflows/pages.yml)
 [![Android build](https://github.com/Default-26/car_game/actions/workflows/release-android.yml/badge.svg)](https://github.com/Default-26/car_game/actions/workflows/release-android.yml)
 
@@ -90,6 +91,45 @@ Found a bug or have an idea? [Open an issue](https://github.com/Default-26/car_g
 ## Artwork
 
 The banner is an original vector illustration. The screenshots and video above show the actual game.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| 3D rendering | Three.js / WebGL |
+| Web server (desktop) | Python + Flask (`app.py`) |
+| Android build | Capacitor 6 |
+| CI / releases | GitHub Actions (GitHub Pages demo + Android APK) |
+
+## Roadmap
+
+- [ ] Persistent Android signing key for seamless APK upgrades
+- [ ] More cars and paint options in the garage
+- [ ] Additional tracks beyond downtown Chicago
+- [ ] Gamepad support on desktop
+- [ ] Persian (fa) UI language option
+
+## Contributing
+
+Contributions are welcome — bug reports, ideas, and pull requests alike.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and
+look for issues labeled **good first issue** if you are new to the project.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
+
+---
+
+<div dir="rtl" lang="fa">
+
+## درباره‌ی بازی (فارسی)
+
+«اتو ریسر» یک بازی مسابقه‌ای سه‌بعدی با حال‌وهوای رترو و الهام‌گرفته از بازی‌های دوران PS2 است که با Three.js ساخته شده. می‌توانید ماشینتان را تیونینگ کنید، در خیابان‌های شیکاگو دریفت بکشید، با رقیب‌های هوش مصنوعی مسابقه بدهید یا آزادانه در شهر بچرخید. نسخه‌ی اندروید کنترل لمسی دارد و آفلاین هم کار می‌کند.
+
+برای بازی در مرورگر روی دکمه‌ی «Play in your browser» در بالای صفحه کلیک کنید، یا نسخه‌ی اندروید را از بخش Releases دانلود کنید. مشارکت در توسعه‌ی بازی هم خوش‌آمد است؛ راهنمای مشارکت در فایل [CONTRIBUTING.md](CONTRIBUTING.md) آمده است.
+
+</div>
 
 ---
 
